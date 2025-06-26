@@ -4,7 +4,7 @@ import { useState, Suspense } from 'react'
 import styled from 'styled-components'
 import SignUp from './Signup'
 import ForgetPassword from './ForgetPass'
-import { Gaitwise } from '@/public/svg'
+import Gaitwise from '@/public/svg/Gaitwise.svg'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
 
