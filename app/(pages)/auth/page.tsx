@@ -4,6 +4,7 @@ import { useState, Suspense } from 'react'
 import styled from 'styled-components'
 import SignUp from './Signup'
 import ForgetPassword from './ForgetPass'
+import FindId from './FindId' // 아이디 찾기 컴포넌트
 import { Gaitwise } from '@/public/svg'
 import Image from 'next/image'
 import { useSearchParams } from 'next/navigation'
@@ -34,7 +35,7 @@ function AuthContent() {
 
   return (
     <Container>
-      {type === 'login' && (
+      {(!type || type === 'login') && (
         <LoginBox>
           <Image src={Gaitwise} alt="logo" width={100} height={100} layout="responsive" />
           <Title>Hi, Welcome Back!</Title>
@@ -81,6 +82,10 @@ function AuthContent() {
           <Links>
             <a href="/auth?type=forgetpass">Forgot password?</a>
             <p>
+              {/* 아이디 찾기 버튼 - 클릭 시 아이디 찾기 페이지로 이동 (기능은 추후 구현 예정) */}
+              아이디를 잊어버리셨나요? <a href="/auth?type=findid">아이디 찾기</a>
+            </p>
+            <p>
               Don’t have an account yet? <a href="/auth?type=sign-up">Sign up</a>
             </p>
           </Links>
@@ -90,6 +95,9 @@ function AuthContent() {
       {type === 'sign-up' && <SignUp />}
 
       {type === 'forgetpass' && <ForgetPassword />}
+
+      {/* 아이디 찾기 페이지 - 기능은 추후 구현 예정 */}
+      {type === 'findid' && <FindId />}
     </Container>
   )
 }
@@ -148,6 +156,7 @@ const InputField = styled.input`
   border-radius: 8px;
   font-size: 1rem;
   background-color: #f9f9f9;
+  color: #1a202c; /* 하얀 배경에서 입력된 글씨가 보이도록 텍스트 색상을 어두운 색으로 지정했습니다. */
 `
 
 const LoginButton = styled.button`
